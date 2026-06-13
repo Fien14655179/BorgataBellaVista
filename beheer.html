@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beheer | Borgata Bellavista</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f4ef;
+      color: #2c2c2a;
+      min-height: 100vh;
+    }
+
+    /* LOGIN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 360px;
+    }
+    .login-logo {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 0.25rem;
+      color: #2c2c2a;
+    }
+    .login-sub {
+      font-size: 13px;
+      color: #a09880;
+      margin-bottom: 2rem;
+    }
+    .field-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a09880;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .field-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #2c2c2a;
+      background: #faf8f5;
+      margin-bottom: 1.25rem;
+      outline: none;
+    }
+    .field-input:focus { border-color: #b0a898; background: #fff; }
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background: #2c2c2a;
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+    }
+    .login-btn:hover { background: #444440; }
+    .login-error {
+      font-size: 13px;
+      color: #c0392b;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* BEHEER */
+    .beheer-wrap { display: none; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0dbd2;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-logo {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      font-weight: normal;
+      color: #2c2c2a;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-user {
+      font-size: 13px;
+      color: #a09880;
+    }
+    .logout-btn {
+      font-size: 12px;
+      color: #a09880;
+      background: none;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+    .logout-btn:hover { color: #2c2c2a; border-color: #b0a898; }
+
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+    .page-title {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: normal;
+      margin-bottom: 0.5rem;
+    }
+    .page-sub {
+      font-size: 13px;
+      color: #a09880;
+      margin-bottom: 2.5rem;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid #e0dbd2;
+      margin-bottom: 2rem;
+    }
+    .tab {
+      font-size: 13px;
+      color: #a09880;
+      padding: 0.6rem 1.25rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: Arial, sans-serif;
+    }
+    .tab:hover { color: #2c2c2a; }
+    .tab.active { color: #2c2c2a; border-bottom-color: #2c2c2a; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* KALENDER SECTIE */
+    .woning-select {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .woning-btn {
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      padding: 6px 14px;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      background: #fff;
+      color: #6b6860;
+      cursor: pointer;
+    }
+    .woning-btn:hover { border-color: #b0a898; color: #2c2c2a; }
+    .woning-btn.active { background: #2c2c2a; color: #fff; border-color: #2c2c2a; }
+
+    .cal-wrap {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 1.5rem;
+      max-width: 420px;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .cal-nav-btn {
+      background: none;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #6b6860;
+    }
+    .cal-nav-btn:hover { color: #2c2c2a; }
+    .cal-month-label { font-size: 15px; color: #2c2c2a; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .cal-day-header {
+      font-size: 11px;
+      color: #a09880;
+      text-align: center;
+      padding: 3px 0 5px;
+    }
+    .cal-day {
+      font-size: 13px;
+      text-align: center;
+      padding: 7px 3px;
+      border-radius: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cal-day.empty { cursor: default; }
+    .cal-day.past { color: #c8c0b4; cursor: default; }
+    .cal-day.free { background: #f0ece5; color: #2c2c2a; }
+    .cal-day.free:hover { background: #e8e0d4; }
+    .cal-day.booked { background: #2c2c2a; color: #fff; }
+    .cal-day.booked:hover { background: #444440; }
+
+    .cal-legend {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 12px;
+      color: #6b6860;
+      align-items: center;
+    }
+    .cal-legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 12px; height: 12px; border-radius: 2px; }
+    .swatch-free { background: #f0ece5; border: 1px solid #e0dbd2; }
+    .swatch-booked { background: #2c2c2a; }
+
+    .save-bar {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .save-btn {
+      padding: 8px 20px;
+      background: #2c2c2a;
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+    }
+    .save-btn:hover { background: #444440; }
+    .save-msg {
+      font-size: 13px;
+      color: #7a9a7a;
+      display: none;
+    }
+
+    /* INFO SECTIE */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 1.25rem 1.5rem;
+    }
+    .info-card-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a09880;
+      margin-bottom: 0.4rem;
+    }
+    .info-card-value {
+      font-size: 22px;
+      color: #2c2c2a;
+      font-family: Georgia, serif;
+    }
+    .info-card-sub {
+      font-size: 12px;
+      color: #a09880;
+      margin-top: 0.25rem;
+    }
+
+    /* BOEKINGEN */
+    .boekingen-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .boeking-card {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .boeking-info { font-size: 14px; color: #2c2c2a; }
+    .boeking-meta { font-size: 12px; color: #a09880; margin-top: 3px; }
+    .boeking-status {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+    .status-nieuw { background: #fef3cd; color: #856404; }
+    .status-bevestigd { background: #d1e7dd; color: #0a5132; }
+    .empty-state {
+      font-size: 14px;
+      color: #a09880;
+      padding: 2rem 0;
+    }
+
+    /* PRIJZEN */
+    .prijzen-grid { display: flex; flex-direction: column; gap: 0.75rem; max-width: 560px; }
+    .prijs-row {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .prijs-woning { font-size: 14px; color: #2c2c2a; }
+    .prijs-input-wrap { display: flex; align-items: center; gap: 6px; }
+    .prijs-euro { font-size: 14px; color: #a09880; }
+    .prijs-input {
+      width: 90px;
+      padding: 6px 10px;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: #2c2c2a;
+      text-align: right;
+    }
+    .prijs-input:focus { outline: none; border-color: #b0a898; }
+    .prijs-per { font-size: 12px; color: #a09880; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <div class="login-box">
+    <div class="login-logo">Borgata Bellavista</div>
+    <div class="login-sub">Beheerpagina</div>
+    <label class="field-label">Gebruikersnaam</label>
+    <input class="field-input" type="text" id="username" placeholder="gebruikersnaam" autocomplete="username">
+    <label class="field-label">Wachtwoord</label>
+    <input class="field-input" type="password" id="password" placeholder="wachtwoord" autocomplete="current-password">
+    <button class="login-btn" onclick="login()">Inloggen</button>
+    <div class="login-error" id="login-error">Gebruikersnaam of wachtwoord onjuist.</div>
+  </div>
+</div>
+
+<!-- BEHEER -->
+<div class="beheer-wrap" id="beheer-wrap">
+  <nav>
+    <span class="nav-logo">Borgata Bellavista — Beheer</span>
+    <div class="nav-right">
+      <span class="nav-user" id="nav-user"></span>
+      <button class="logout-btn" onclick="logout()">Uitloggen</button>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="page-title">Goedemorgen, <span id="welcome-name"></span></div>
+    <div class="page-sub">Beheer hier de beschikbaarheid, boekingen en prijzen van jullie woningen.</div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('overzicht')">Overzicht</button>
+      <button class="tab" onclick="showTab('beschikbaarheid')">Beschikbaarheid</button>
+      <button class="tab" onclick="showTab('boekingen')">Boekingen</button>
+      <button class="tab" onclick="showTab('prijzen')">Prijzen</button>
+    </div>
+
+    <!-- OVERZICHT -->
+    <div class="tab-content active" id="tab-overzicht">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Woningen</div>
+          <div class="info-card-value">6</div>
+          <div class="info-card-sub">Casa Belvedere, La Morra, Monforte, The Lodge, Monviso, Murazzano</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Openstaande aanvragen</div>
+          <div class="info-card-value">0</div>
+          <div class="info-card-sub">Geen nieuwe boekingsaanvragen</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Bezette nachten deze maand</div>
+          <div class="info-card-value" id="overview-booked">0</div>
+          <div class="info-card-sub">Over alle woningen</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Site</div>
+          <div class="info-card-value" style="font-size:14px;padding-top:4px;"><a href="https://fien14655179.github.io/BorgataBellaVista/borgatabellavista.html" target="_blank" style="color:#2c2c2a;">Bekijk de site</a></div>
+          <div class="info-card-sub">Opent in een nieuw tabblad</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BESCHIKBAARHEID -->
+    <div class="tab-content" id="tab-beschikbaarheid">
+      <p style="font-size:14px;color:#6b6860;margin-bottom:1.25rem;">Klik op een dag om hem als bezet of vrij te markeren. Klik daarna op Opslaan.</p>
+      <div class="woning-select">
+        <button class="woning-btn active" onclick="selectWoning('belvedere', this)">Casa Belvedere</button>
+        <button class="woning-btn" onclick="selectWoning('morra', this)">Casa La Morra</button>
+        <button class="woning-btn" onclick="selectWoning('monforte', this)">Casa Monforte</button>
+        <button class="woning-btn" onclick="selectWoning('lodge', this)">The Lodge</button>
+        <button class="woning-btn" onclick="selectWoning('monviso', this)">Casa Monviso</button>
+        <button class="woning-btn" onclick="selectWoning('murazzano', this)">Casa Murazzano</button>
+      </div>
+      <div class="cal-wrap">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calPrev()">&#8592;</button>
+          <span class="cal-month-label" id="cal-month-label"></span>
+          <button class="cal-nav-btn" onclick="calNext()">&#8594;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <div class="cal-legend-item"><div class="swatch swatch-free"></div> Vrij</div>
+          <div class="cal-legend-item"><div class="swatch swatch-booked"></div> Bezet</div>
+        </div>
+      </div>
+      <div class="save-bar">
+        <button class="save-btn" onclick="saveDates()">Opslaan</button>
+        <span class="save-msg" id="save-msg">Opgeslagen!</span>
+      </div>
+    </div>
+
+    <!-- BOEKINGEN -->
+    <div class="tab-content" id="tab-boekingen">
+      <div class="boekingen-list">
+        <div class="empty-state">Nog geen boekingsaanvragen. Zodra gasten een aanvraag doen via de site verschijnen ze hier.</div>
+      </div>
+    </div>
+
+    <!-- PRIJZEN -->
+    <div class="tab-content" id="tab-prijzen">
+      <p style="font-size:14px;color:#6b6860;margin-bottom:1.25rem;">Stel de prijs per nacht in per woning.</p>
+      <div class="prijzen-grid" id="prijzen-grid"></div>
+      <div class="save-bar" style="margin-top:1.5rem;">
+        <button class="save-btn" onclick="savePrijzen()">Opslaan</button>
+        <span class="save-msg" id="prijzen-msg">Opgeslagen!</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ============================================================
+// INLOGGEGEVENS - pas hier aan
+// ============================================================
+const gebruikers = [
+  { username: "erick",  password: "borgata2026", naam: "Erick" },
+  { username: "renee",  password: "borgata2026", naam: "Renée" }
+];
+
+// ============================================================
+// BEZETTE DATUMS - worden opgeslagen in de browser
+// ============================================================
+const woningen = ['belvedere','morra','monforte','lodge','monviso','murazzano'];
+const woningNamen = {
+  belvedere: 'Casa Belvedere',
+  morra: 'Casa La Morra',
+  monforte: 'Casa Monforte',
+  lodge: 'The Lodge',
+  monviso: 'Casa Monviso',
+  murazzano: 'Casa Murazzano'
+};
+
+const maanden = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const dagen = ['ma','di','wo','do','vr','za','zo'];
+
+let ingelogd = null;
+let huidigeWoning = 'belvedere';
+let calYear, calMonth;
+let bookedDates = {};
+let prijzen = {};
+
+function loadData() {
+  woningen.forEach(w => {
+    const stored = localStorage.getItem('booked_' + w);
+    bookedDates[w] = stored ? JSON.parse(stored) : [];
+    const prijs = localStorage.getItem('prijs_' + w);
+    prijzen[w] = prijs ? prijs : '120';
+  });
+}
+
+function login() {
+  const u = document.getElementById('username').value.trim().toLowerCase();
+  const p = document.getElementById('password').value;
+  const gevonden = gebruikers.find(g => g.username === u && g.password === p);
+  if (gevonden) {
+    ingelogd = gevonden;
+    document.getElementById('login-wrap').style.display = 'none';
+    document.getElementById('beheer-wrap').style.display = 'block';
+    document.getElementById('nav-user').textContent = gevonden.naam;
+    document.getElementById('welcome-name').textContent = gevonden.naam;
+    loadData();
+    updateOverzicht();
+    renderPrijzen();
+    calInit();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('login-wrap').style.display !== 'none') login();
+});
+
+function logout() {
+  ingelogd = null;
+  document.getElementById('login-wrap').style.display = 'flex';
+  document.getElementById('beheer-wrap').style.display = 'none';
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('login-error').style.display = 'none';
+}
+
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function selectWoning(id, btn) {
+  huidigeWoning = id;
+  document.querySelectorAll('.woning-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCal();
+}
+
+function calInit() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCal();
+}
+
+function calPrev() {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCal();
+}
+
+function calNext() {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCal();
+}
+
+function renderCal() {
+  document.getElementById('cal-month-label').textContent = maanden[calMonth] + ' ' + calYear;
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+  dagen.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-day-header';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+  const today = new Date(); today.setHours(0,0,0,0);
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const offset = firstDay === 0 ? 6 : firstDay - 1;
+  for (let i = 0; i < offset; i++) {
+    const b = document.createElement('div');
+    b.className = 'cal-day empty';
+    grid.appendChild(b);
+  }
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const booked = new Set(bookedDates[huidigeWoning] || []);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = calYear + '-' + String(calMonth+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const dateObj = new Date(calYear, calMonth, d);
+    const cell = document.createElement('div');
+    if (dateObj < today) {
+      cell.className = 'cal-day past';
+      cell.textContent = d;
+    } else {
+      cell.className = 'cal-day ' + (booked.has(dateStr) ? 'booked' : 'free');
+      cell.textContent = d;
+      cell.onclick = () => toggleDay(dateStr, cell);
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function toggleDay(dateStr, cell) {
+  const booked = bookedDates[huidigeWoning] || [];
+  const idx = booked.indexOf(dateStr);
+  if (idx === -1) {
+    booked.push(dateStr);
+    cell.className = 'cal-day booked';
+    cell.onclick = () => toggleDay(dateStr, cell);
+  } else {
+    booked.splice(idx, 1);
+    cell.className = 'cal-day free';
+    cell.onclick = () => toggleDay(dateStr, cell);
+  }
+  bookedDates[huidigeWoning] = booked;
+}
+
+function saveDates() {
+  woningen.forEach(w => {
+    localStorage.setItem('booked_' + w, JSON.stringify(bookedDates[w] || []));
+  });
+  updateOverzicht();
+  const msg = document.getElementById('save-msg');
+  msg.style.display = 'inline';
+  setTimeout(() => msg.style.display = 'none', 2500);
+}
+
+function updateOverzicht() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = now.getMonth() + 1;
+  const prefix = y + '-' + String(m).padStart(2,'0') + '-';
+  let totaal = 0;
+  woningen.forEach(w => {
+    (bookedDates[w] || []).forEach(d => { if (d.startsWith(prefix)) totaal++; });
+  });
+  const el = document.getElementById('overview-booked');
+  if (el) el.textContent = totaal;
+}
+
+function renderPrijzen() {
+  const grid = document.getElementById('prijzen-grid');
+  grid.innerHTML = '';
+  woningen.forEach(w => {
+    const row = document.createElement('div');
+    row.className = 'prijs-row';
+    row.innerHTML = `
+      <span class="prijs-woning">${woningNamen[w]}</span>
+      <div class="prijs-input-wrap">
+        <span class="prijs-euro">€</span>
+        <input class="prijs-input" type="number" id="prijs-${w}" value="${prijzen[w] || 120}" min="0">
+        <span class="prijs-per">/ nacht</span>
+      </div>`;
+    grid.appendChild(row);
+  });
+}
+
+function savePrijzen() {
+  woningen.forEach(w => {
+    const val = document.getElementById('prijs-' + w).value;
+    prijzen[w] = val;
+    localStorage.setItem('prijs_' + w, val);
+  });
+  const msg = document.getElementById('prijzen-msg');
+  msg.style.display = 'inline';
+  setTimeout(() => msg.style.display = 'none', 2500);
+}
+</script>
+</body>
+</html>
