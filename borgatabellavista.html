@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Borgata Bellavista</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: #f7f4ef;
+      color: #2c2c2a;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0dbd2;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 17px;
+      font-weight: normal;
+      letter-spacing: 0.06em;
+      color: #2c2c2a;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-center {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+    }
+    .nav-center a {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #6b6860;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+    .nav-center a:hover, .nav-center a.active { color: #2c2c2a; }
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a09880;
+      background: none;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      padding: 3px 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover { color: #2c2c2a; border-color: #b0a898; }
+    .lang-btn.active { color: #2c2c2a; border-color: #2c2c2a; background: #f0ece5; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero {
+      width: 100%;
+      height: 520px;
+      background: #c8bfaf;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-placeholder {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #d4c9b8 0%, #b8a990 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #8a7e6e;
+      letter-spacing: 0.05em;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hero-placeholder svg { opacity: 0.4; }
+    .hero-text {
+      position: relative;
+      padding: 2.5rem 3rem;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .hero-text h1 {
+      font-size: 42px;
+      font-weight: normal;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .hero-text p {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      opacity: 0.9;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 3.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-heading {
+      font-size: 26px;
+      font-weight: normal;
+      margin-bottom: 1.75rem;
+      color: #2c2c2a;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #4a4840;
+    }
+    .about-text p + p { margin-top: 1.1rem; }
+    .about-sign {
+      margin-top: 1.5rem;
+      font-size: 15px;
+      color: #2c2c2a;
+      font-style: italic;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #ddd8cf;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #a09880;
+      letter-spacing: 0.05em;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: absolute;
+      inset: 0;
+    }
+    .photo-placeholder svg { opacity: 0.4; }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid #e0dbd2;
+      margin: 0 3rem;
+    }
+
+    .woningen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .woning-card {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .woning-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    .woning-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #ddd8cf;
+      position: relative;
+      overflow: hidden;
+    }
+    .woning-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .woning-name-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 1rem 0.75rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.5));
+      color: #fff;
+      font-size: 17px;
+      font-family: Georgia, serif;
+    }
+    .woning-body { padding: 1rem 1.1rem 1.25rem; }
+    .woning-desc {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #6b6860;
+      line-height: 1.65;
+    }
+    .woning-tags { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: #8a7e6e;
+      background: #f0ece5;
+      border: 1px solid #e0dbd2;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .casa-back-bar { padding: 1.25rem 3rem 0; }
+    .casa-back {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #8a7e6e;
+      cursor: pointer;
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+    .casa-back:hover { color: #2c2c2a; }
+    .casa-back svg { width: 14px; height: 14px; }
+    .casa-header-section {
+      padding: 1.5rem 3rem 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .casa-header-section h1 {
+      font-size: 32px;
+      font-weight: normal;
+      margin-bottom: 1.5rem;
+    }
+    .casa-photos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.75rem;
+      padding: 0 3rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .casa-photo-main, .casa-photo-side {
+      background: #ddd8cf;
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      height: 340px;
+    }
+    .casa-photo-main img, .casa-photo-side img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .casa-beschrijving {
+      padding: 0 3rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .casa-beschrijving h2 {
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 1.25rem;
+    }
+    .casa-beschrijving p {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      color: #4a4840;
+    }
+    .casa-beschrijving p + p { margin-top: 1rem; }
+
+    .cal-section {
+      padding: 0 3rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .cal-section h2 {
+      font-size: 22px;
+      font-weight: normal;
+      margin-bottom: 1.25rem;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .cal-nav-btn {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      background: none;
+      border: 1px solid #e0dbd2;
+      border-radius: 2px;
+      padding: 5px 14px;
+      cursor: pointer;
+      color: #6b6860;
+    }
+    .cal-nav-btn:hover { color: #2c2c2a; border-color: #b0a898; }
+    .cal-month-label {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      color: #2c2c2a;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+    .cal-day-header {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: #a09880;
+      text-align: center;
+      padding: 4px 0 6px;
+      letter-spacing: 0.04em;
+    }
+    .cal-day {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 2px;
+      color: #2c2c2a;
+      background: #f7f4ef;
+      cursor: default;
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.past { color: #c8c0b4; background: transparent; }
+    .cal-day.booked {
+      background: #e8dfd4;
+      color: #a09880;
+      text-decoration: line-through;
+    }
+    .cal-day.free { background: #fff; border: 1px solid #e0dbd2; }
+    .cal-legend {
+      display: flex;
+      gap: 1.25rem;
+      margin-top: 0.875rem;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #6b6860;
+      align-items: center;
+    }
+    .cal-legend-item { display: flex; align-items: center; gap: 6px; }
+    .cal-legend-swatch {
+      width: 14px; height: 14px; border-radius: 2px; flex-shrink: 0;
+    }
+    .swatch-free { background: #fff; border: 1px solid #e0dbd2; }
+    .swatch-booked { background: #e8dfd4; }
+
+    @media (max-width: 680px) {
+      .cal-section { padding: 0 1.25rem 2.5rem; }
+    }
+
+    .contact-bar {
+      background: #fff;
+      border-top: 1px solid #e0dbd2;
+      padding: 2rem 3rem;
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .contact-item-label {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a09880;
+      margin-bottom: 0.4rem;
+    }
+    .contact-item-value {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #2c2c2a;
+    }
+    .contact-item-value a { color: #2c2c2a; text-decoration: none; }
+    .contact-item-value a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      color: #a09880;
+      border-top: 1px solid #e0dbd2;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .nav-center { gap: 1rem; }
+      .woningen-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      nav { padding: 0 1rem; flex-wrap: wrap; height: auto; padding: 0.75rem 1rem; gap: 0.5rem; }
+      .nav-center { gap: 0.75rem; flex-wrap: wrap; }
+      .hero { height: 340px; }
+      .hero-text h1 { font-size: 28px; }
+      .section { padding: 2rem 1.25rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .woningen-grid { grid-template-columns: 1fr 1fr; }
+      hr.divider { margin: 0 1.25rem; }
+      .contact-bar { padding: 1.5rem 1.25rem; gap: 1.5rem; }
+      .casa-back-bar { padding: 1rem 1.25rem 0; }
+      .casa-header-section { padding: 1rem 1.25rem 0; }
+      .casa-photos { padding: 0 1.25rem 1.5rem; grid-template-columns: 1fr; }
+      .casa-photo-side { display: none; }
+      .casa-beschrijving { padding: 0 1.25rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Borgata Bella Vista</span>
+  <ul class="nav-center">
+    <li><a onclick="showPage('home')" id="nav-home" class="active" data-t="nav_home">Home</a></li>
+    <li><a onclick="showCasa('belvedere')" id="nav-belvedere">Casa Belvedere</a></li>
+    <li><a onclick="showCasa('monforte')" id="nav-monforte">Casa Monforte</a></li>
+    <li><a onclick="showCasa('lodge')" id="nav-lodge">The Lodge</a></li>
+    <li><a onclick="showCasa('morra')" id="nav-morra">Casa La Morra</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('it')">IT</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <img class="hero-bg" src="fotos/hero.jpg" alt="Borgata Bellavista" onerror="this.style.display='none'">
+    <div class="hero-placeholder">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="26" rx="2" stroke="#a09880" stroke-width="1.5"/><circle cx="17" cy="23" r="4" stroke="#a09880" stroke-width="1.5"/><path d="M6 32l9-7 8 6 6-5 13 9" stroke="#a09880" stroke-width="1.5"/></svg>
+      fotos/hero.jpg
+    </div>
+    <div class="hero-text">
+      <h1>Borgata<br>Bellavista</h1>
+      <p data-t="hero_sub">Een kleinschalig vakantiecomplex met 5 vakantiewoningen in de Alta Langa, Zuid-Piemonte.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-heading" data-t="about_heading">About Us</h2>
+    <div class="about-grid">
+      <div class="about-text" id="about-text-block">
+      </div>
+      <div class="about-photo">
+        <img src="fotos/erick-renee.jpg" alt="Erick en Renée" onerror="this.style.display='none'">
+        <div class="photo-placeholder">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="10" width="28" height="20" rx="2" stroke="#a09880" stroke-width="1.5"/><circle cx="13" cy="18" r="3" stroke="#a09880" stroke-width="1.5"/><path d="M4 24l7-5 6 4 4-3 9 7" stroke="#a09880" stroke-width="1.5"/></svg>
+          fotos/erick-renee.jpg
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2 class="section-heading" data-t="houses_heading">Le Case</h2>
+    <p style="font-family:Arial,sans-serif;font-size:15px;color:#4a4840;line-height:1.7;margin-bottom:2rem;max-width:720px;" data-t="houses_intro"></p>
+    <div class="woningen-grid">
+      <div class="woning-card" onclick="showCasa('belvedere')">
+        <div class="woning-thumb">
+          <img src="fotos/belvedere-1.jpg" alt="Casa Belvedere" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/belvedere-1.jpg</div>
+          <div class="woning-name-overlay">Casa Belvedere</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_belvedere_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_2p">2 personen</span>
+            <span class="tag" data-t="tag_bathroom">eigen badkamer</span>
+            <span class="tag" data-t="tag_balcony">balkon</span>
+          </div>
+        </div>
+      </div>
+      <div class="woning-card" onclick="showCasa('morra')">
+        <div class="woning-thumb">
+          <img src="fotos/morra-1.jpg" alt="Casa La Morra" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/morra-1.jpg</div>
+          <div class="woning-name-overlay">Casa La Morra</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_morra_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_2_4p">2–4 personen</span>
+            <span class="tag" data-t="tag_view">uitzicht</span>
+          </div>
+        </div>
+      </div>
+      <div class="woning-card" onclick="showCasa('monforte')">
+        <div class="woning-thumb">
+          <img src="fotos/monforte-1.jpg" alt="Casa Monforte" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/monforte-1.jpg</div>
+          <div class="woning-name-overlay">Casa Monforte</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_monforte_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_multiple">meerdere personen</span>
+            <span class="tag" data-t="tag_terrace">terras</span>
+          </div>
+        </div>
+      </div>
+      <div class="woning-card" onclick="showCasa('lodge')">
+        <div class="woning-thumb">
+          <img src="fotos/lodge-1.jpg" alt="The Lodge" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/lodge-1.jpg</div>
+          <div class="woning-name-overlay">The Lodge</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_lodge_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_group">grote groep</span>
+            <span class="tag" data-t="tag_spacious">ruim</span>
+          </div>
+        </div>
+      </div>
+      <div class="woning-card" onclick="showCasa('monviso')">
+        <div class="woning-thumb">
+          <img src="fotos/monviso-1.jpg" alt="Casa Monviso" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/monviso-1.jpg</div>
+          <div class="woning-name-overlay">Casa Monviso</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_monviso_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_2_4p">2–4 personen</span>
+          </div>
+        </div>
+      </div>
+      <div class="woning-card" onclick="showCasa('murazzano')">
+        <div class="woning-thumb">
+          <img src="fotos/murazzano-1.jpg" alt="Casa Bellavista Murazzano" onerror="this.style.display='none'">
+          <div class="photo-placeholder">fotos/murazzano-1.jpg</div>
+          <div class="woning-name-overlay">Casa Bellavista Murazzano</div>
+        </div>
+        <div class="woning-body">
+          <div class="woning-desc" data-t="card_murazzano_desc"></div>
+          <div class="woning-tags">
+            <span class="tag" data-t="tag_village">dorpslocatie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <div>
+      <div class="contact-item-label" data-t="contact_label">Contact</div>
+      <div class="contact-item-value"><a href="mailto:borgatabellavista@kpnmail.nl">borgatabellavista@kpnmail.nl</a></div>
+    </div>
+    <div>
+      <div class="contact-item-label">Instagram</div>
+      <div class="contact-item-value"><a href="https://www.instagram.com/borgata.bellavista/" target="_blank">@borgata.bellavista</a></div>
+    </div>
+    <div>
+      <div class="contact-item-label" data-t="location_label">Locatie</div>
+      <div class="contact-item-value">Murazzano, Alta Langa, Piemonte</div>
+    </div>
+  </div>
+  <footer>© Borgata Bellavista</footer>
+</div>
+
+<!-- CASA DETAIL -->
+<div id="page-casa" class="page">
+  <div class="casa-back-bar">
+    <button class="casa-back" onclick="showPage('home')">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-t="back_home">Terug naar home</span>
+    </button>
+  </div>
+  <div class="casa-header-section">
+    <h1 id="casa-detail-title"></h1>
+  </div>
+  <div class="casa-photos">
+    <div class="casa-photo-main">
+      <img id="casa-img-1" src="" alt="" onerror="this.style.display='none'">
+      <div class="photo-placeholder" id="casa-img-1-ph">foto 1</div>
+    </div>
+    <div class="casa-photo-side">
+      <img id="casa-img-2" src="" alt="" onerror="this.style.display='none'">
+      <div class="photo-placeholder" id="casa-img-2-ph">foto 2</div>
+    </div>
+  </div>
+  <div class="casa-beschrijving">
+    <h2 data-t="desc_heading">Beschrijving</h2>
+    <div id="casa-detail-desc"></div>
+  </div>
+  <div class="cal-section">
+    <h2 data-t="cal_heading">Beschikbaarheid</h2>
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrev()">&#8592;</button>
+      <span class="cal-month-label" id="cal-month-label"></span>
+      <button class="cal-nav-btn" onclick="calNext()">&#8594;</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">
+      <div class="cal-legend-item"><div class="cal-legend-swatch swatch-free"></div><span data-t="cal_free">Vrij</span></div>
+      <div class="cal-legend-item"><div class="cal-legend-swatch swatch-booked"></div><span data-t="cal_booked">Bezet</span></div>
+    </div>
+  </div>
+  <div class="contact-bar">
+    <div>
+      <div class="contact-item-label" data-t="book_label">Reserveren of info</div>
+      <div class="contact-item-value"><a href="mailto:borgatabellavista@kpnmail.nl">borgatabellavista@kpnmail.nl</a></div>
+    </div>
+    <div>
+      <div class="contact-item-label">Instagram</div>
+      <div class="contact-item-value"><a href="https://www.instagram.com/borgata.bellavista/" target="_blank">@borgata.bellavista</a></div>
+    </div>
+  </div>
+  <footer>© Borgata Bellavista</footer>
+</div>
+
+<script>
+const translations = {
+  nl: {
+    nav_home: "Home",
+    hero_sub: "Een kleinschalig vakantiecomplex met 5 vakantiewoningen in de Alta Langa, Zuid-Piemonte.",
+    about_heading: "Over ons",
+    about_text: `<p>Welkom op onze Borgata Bellevista. Een kleinschalig vakantiecomplex met 5 vakantiewoningen in de Alta Langa in Zuid Piemonte.</p>
+<p>Al sinds Erick en ik elkaar kennen komen wij graag in Italië. Onze eerste vakantie samen, in 2001, was een bruiloft in Padua en zoals men zegt: van een bruiloft komt een bruiloft. Daarna kregen wij 3 kinderen. Met het gezin hebben we heel Italië gezien, van Puglia (Gargano) tot Rome, Sicilië, Sardinie, Toscane, Umbrië, Le Marche, Het Gardameer en Verona (de opera!), Elba, Lombardije en ten slotte pas in 2019 Piëmonte. We waren op slag verliefd.</p>
+<p>Inmiddels hebben we Piëmonte in al haar gedaantes gezien en zijn we deze streek steeds meer gaan waarderen. Na bijna 19 jaar in Oegstgeest te hebben gewoond zijn we onze volgende levensfase in de Alta Langa gaan beleven.</p>
+<p>Met Erick zijn ervaring in gastheerschap (RAI Amsterdam) en Renée haar uitgebreide kook- en catering ervaring (al vanaf 1978) waren wij op zoek naar een mooie stek om gasten te ontvangen. En die hebben we gevonden!</p>
+<p>De rust, ruimte en vooral het prachtige uitzicht verwonderen ons nog iedere dag.</p>
+<p class="about-sign">Lieve groeten,<br>Erick en Renée van Koppen</p>`,
+    houses_heading: "Le Case",
+    houses_intro: "Welkom bij onze Borgata Bellavista vlakbij het pittoreske dorpje Murazzano, Alta Langa, Piemonte. Wij bieden verschillende appartementen aan, perfect voor zowel kleine gezelschappen als grotere groepen tot 16 personen. Het hele jaar door te boeken.",
+    card_belvedere_desc: "Vrijstaand vakantiehuis op 2 verdiepingen met panoramabalkon en 2 eigen terrassen.",
+    card_morra_desc: "Comfortabel appartement met uitzicht over de heuvels van de Alta Langa.",
+    card_monforte_desc: "Gelegen nabij het pittoreske Murazzano, met uitzicht over de Alta Langa.",
+    card_lodge_desc: "Ruime woning, ideaal voor grotere groepen tot 16 personen.",
+    card_monviso_desc: "Knusse vakantiewoning met uitzicht op de Monviso.",
+    card_murazzano_desc: "Gelegen in het hart van Murazzano, met prachtig uitzicht.",
+    tag_2p: "2 personen", tag_bathroom: "eigen badkamer", tag_balcony: "balkon",
+    tag_2_4p: "2–4 personen", tag_view: "uitzicht", tag_multiple: "meerdere personen",
+    tag_terrace: "terras", tag_group: "grote groep", tag_spacious: "ruim",
+    tag_village: "dorpslocatie",
+    contact_label: "Contact", location_label: "Locatie",
+    back_home: "Terug naar home", desc_heading: "Beschrijving", book_label: "Reserveren of info",
+    cal_heading: "Beschikbaarheid", cal_free: "Vrij", cal_booked: "Bezet",
+    cal_months: ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],
+    cal_days: ["ma","di","wo","do","vr","za","zo"],
+    casas: {
+      belvedere: {
+        title: "Casa Belvedere",
+        desc: `<p>Casa Belvedere: 1x 2p slaapkamer met eigen badkamer; eigen woonkeuken met panorama balkon en extra badkamer; 2x privé terras 1 met ochtendzon en 1 met avondzon.</p>
+<p>Dit vrijstaande vakantiehuis bestaat uit 2 verdiepingen. Op de onderste verdieping bevindt zich een ruime 2 persoons slaapkamer met aangrenzende badkamer. In de slaapkamer staat een groot 2 persoons bed van 180x210cm, een grote kledingkast en een bureau. De badkamer heeft een inloopdusche, wastafel en wc.</p>
+<p>Voor de slaapkamer is een groot terras met middag- en avondzon en een buitentafel voor 6 personen, met uitzicht op de heuvels van de Alta Langa en bij helder weer de Italiaans-Franse Alpen.</p>
+<p>Op aanvraag is het mogelijk om dit vakantiehuis van 2 naar 4 slaapplaatsen uit te breiden.</p>`
+      },
+      morra: { title: "Casa La Morra", desc: `<p>Casa La Morra is een comfortabele vakantiewoning met uitzicht op de omliggende heuvels van de Alta Langa. Geschikt voor 2 tot 4 personen.</p><p>Neem contact op via borgatabellavista@kpnmail.nl voor beschikbaarheid.</p>` },
+      monforte: { title: "Casa Monforte", desc: `<p>Casa Monforte ligt nabij het pittoreske dorpje Murazzano in de Alta Langa, met uitzicht over de typische Piemontese heuvels en wijngaarden.</p><p>Neem contact op voor de exacte details en beschikbaarheid.</p>` },
+      lodge: { title: "The Lodge", desc: `<p>The Lodge is de ruimste accommodatie van de Borgata, ideaal voor grotere groepen tot 16 personen.</p><p>Neem contact op voor meer informatie en beschikbaarheid.</p>` },
+      monviso: { title: "Casa Monviso", desc: `<p>Casa Monviso is een knusse vakantiewoning met uitzicht op de Monviso. Neem contact op voor meer informatie.</p>` },
+      murazzano: { title: "Casa Bellavista Murazzano", desc: `<p>Casa Bellavista Murazzano ligt centraal in het dorpje Murazzano met prachtig uitzicht. Neem contact op voor meer informatie.</p>` }
+    }
+  },
+  en: {
+    nav_home: "Home",
+    hero_sub: "A small-scale holiday complex with 5 holiday homes in the Alta Langa, South Piedmont.",
+    about_heading: "About Us",
+    about_text: `<p>Welcome to our Borgata Bellavista. A small-scale holiday complex with 5 holiday homes in the Alta Langa in South Piedmont.</p>
+<p>Erick and I have always loved Italy. Our first holiday together, in 2001, was a wedding in Padua. We then had 3 children and travelled all over Italy, from Puglia to Sicily, Tuscany, and finally Piedmont in 2019. We fell in love instantly.</p>
+<p>After nearly 19 years in Oegstgeest, the Netherlands, our children have all left home and we decided to begin this next chapter of our lives in the Alta Langa.</p>
+<p>With Erick's experience in hospitality (RAI Amsterdam) and Renée's extensive cooking and catering background (since 1978), we were looking for the perfect place to welcome guests. And we found it!</p>
+<p>The peace, space, and above all the stunning views still amaze us every single day.</p>
+<p class="about-sign">Warm regards,<br>Erick and Renée van Koppen</p>`,
+    houses_heading: "The Houses",
+    houses_intro: "Welcome to our Borgata Bellavista near the picturesque village of Murazzano, Alta Langa, Piedmont. We offer various apartments, perfect for both small groups and larger parties of up to 16 people. Available year-round.",
+    card_belvedere_desc: "Detached holiday home on 2 floors with panoramic balcony and 2 private terraces.",
+    card_morra_desc: "Comfortable apartment with views over the hills of the Alta Langa.",
+    card_monforte_desc: "Located near the picturesque Murazzano, with views over the Alta Langa.",
+    card_lodge_desc: "Spacious property, ideal for larger groups of up to 16 people.",
+    card_monviso_desc: "Cosy holiday home with views of the Monviso.",
+    card_murazzano_desc: "Located in the heart of Murazzano, with beautiful views.",
+    tag_2p: "2 persons", tag_bathroom: "en-suite bathroom", tag_balcony: "balcony",
+    tag_2_4p: "2–4 persons", tag_view: "view", tag_multiple: "multiple persons",
+    tag_terrace: "terrace", tag_group: "large group", tag_spacious: "spacious",
+    tag_village: "village location",
+    contact_label: "Contact", location_label: "Location",
+    back_home: "Back to home", desc_heading: "Description", book_label: "Book or enquire",
+    cal_heading: "Availability", cal_free: "Available", cal_booked: "Booked",
+    cal_months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+    cal_days: ["Mo","Tu","We","Th","Fr","Sa","Su"],
+    casas: {
+      belvedere: {
+        title: "Casa Belvedere",
+        desc: `<p>Casa Belvedere: 1 double bedroom with en-suite bathroom; open-plan kitchen-living room with panoramic balcony and additional bathroom; 2 private terraces, one with morning sun and one with evening sun.</p>
+<p>This detached holiday home has 2 floors. On the lower floor there is a spacious double bedroom with adjoining bathroom. The bedroom has a large double bed (180x210cm), a large wardrobe and a desk. The bathroom has a walk-in shower, washbasin and toilet.</p>
+<p>In front of the bedroom is a large terrace with afternoon and evening sun and an outdoor table seating 6, with views of the Alta Langa hills and, on clear days, the Italian-French Alps.</p>
+<p>On request it is possible to extend the sleeping capacity from 2 to 4 persons.</p>`
+      },
+      morra: { title: "Casa La Morra", desc: `<p>Casa La Morra is a comfortable holiday home with views over the surrounding hills of the Alta Langa. Suitable for 2 to 4 persons.</p><p>Please contact us at borgatabellavista@kpnmail.nl for availability.</p>` },
+      monforte: { title: "Casa Monforte", desc: `<p>Casa Monforte is located near the picturesque village of Murazzano in the Alta Langa, with views over the typical Piedmontese hills and vineyards.</p><p>Please contact us for details and availability.</p>` },
+      lodge: { title: "The Lodge", desc: `<p>The Lodge is the most spacious accommodation at the Borgata, ideal for larger groups of up to 16 persons.</p><p>Please contact us for more information and availability.</p>` },
+      monviso: { title: "Casa Monviso", desc: `<p>Casa Monviso is a cosy holiday home with views of the Monviso. Please contact us for more information.</p>` },
+      murazzano: { title: "Casa Bellavista Murazzano", desc: `<p>Casa Bellavista Murazzano is centrally located in the village of Murazzano with beautiful views. Please contact us for more information.</p>` }
+    }
+  },
+  de: {
+    nav_home: "Home",
+    hero_sub: "Ein kleines Ferienkomplex mit 5 Ferienwohnungen in der Alta Langa, Südpiemont.",
+    about_heading: "Über uns",
+    about_text: `<p>Willkommen auf unserer Borgata Bellavista. Ein kleines Ferienkomplex mit 5 Ferienwohnungen in der Alta Langa in Südpiemont.</p>
+<p>Seit wir uns kennen, reisen Erick und ich gerne nach Italien. Unser erster Urlaub gemeinsam, im Jahr 2001, war eine Hochzeit in Padua. Danach bekamen wir 3 Kinder und haben ganz Italien gesehen, von Apulien bis Sizilien, der Toskana und schließlich 2019 das Piemont. Wir waren sofort verliebt.</p>
+<p>Nach fast 19 Jahren in Oegstgeest, Niederlande, sind unsere Kinder alle aus dem Haus und wir haben beschlossen, unsere nächste Lebensphase in der Alta Langa zu verbringen.</p>
+<p>Mit Ericks Erfahrung in der Gastfreundschaft (RAI Amsterdam) und Renées umfangreicher Koch- und Cateringerfahrung (seit 1978) suchten wir nach einem schönen Ort, um Gäste zu empfangen. Und den haben wir gefunden!</p>
+<p>Die Ruhe, der Raum und vor allem der herrliche Ausblick begeistern uns noch jeden Tag.</p>
+<p class="about-sign">Herzliche Grüße,<br>Erick und Renée van Koppen</p>`,
+    houses_heading: "Die Häuser",
+    houses_intro: "Willkommen bei unserer Borgata Bellavista in der Nähe des malerischen Dorfes Murazzano, Alta Langa, Piemont. Wir bieten verschiedene Apartments an, ideal für kleine Gruppen bis hin zu größeren Reisegruppen von bis zu 16 Personen. Das ganze Jahr buchbar.",
+    card_belvedere_desc: "Freistehendes Ferienhaus auf 2 Etagen mit Panorambalkon und 2 eigenen Terrassen.",
+    card_morra_desc: "Komfortable Wohnung mit Blick auf die Hügel der Alta Langa.",
+    card_monforte_desc: "In der Nähe des malerischen Murazzano, mit Blick auf die Alta Langa.",
+    card_lodge_desc: "Geräumiges Haus, ideal für größere Gruppen bis zu 16 Personen.",
+    card_monviso_desc: "Gemütliches Ferienhaus mit Blick auf den Monviso.",
+    card_murazzano_desc: "Im Herzen von Murazzano gelegen, mit herrlichem Ausblick.",
+    tag_2p: "2 Personen", tag_bathroom: "eigenes Bad", tag_balcony: "Balkon",
+    tag_2_4p: "2–4 Personen", tag_view: "Aussicht", tag_multiple: "mehrere Personen",
+    tag_terrace: "Terrasse", tag_group: "große Gruppe", tag_spacious: "geräumig",
+    tag_village: "Dorflage",
+    contact_label: "Kontakt", location_label: "Lage",
+    back_home: "Zurück zur Startseite", desc_heading: "Beschreibung", book_label: "Buchen oder anfragen",
+    cal_heading: "Verfügbarkeit", cal_free: "Frei", cal_booked: "Belegt",
+    cal_months: ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+    cal_days: ["Mo","Di","Mi","Do","Fr","Sa","So"],
+    casas: {
+      belvedere: {
+        title: "Casa Belvedere",
+        desc: `<p>Casa Belvedere: 1 Doppelschlafzimmer mit eigenem Bad; Wohnküche mit Panorambalkon und zusätzlichem Bad; 2 private Terrassen, eine mit Morgen- und eine mit Abendsonne.</p>
+<p>Dieses freistehende Ferienhaus hat 2 Etagen. Im Erdgeschoss befindet sich ein geräumiges Doppelschlafzimmer mit angrenzendem Bad (180x210cm Bett, großer Kleiderschrank, Schreibtisch). Das Bad hat eine begehbare Dusche, Waschbecken und WC.</p>
+<p>Vor dem Schlafzimmer befindet sich eine große Terrasse mit Nachmittags- und Abendsonne für 6 Personen, mit Blick auf die Hügel der Alta Langa.</p>
+<p>Auf Anfrage kann die Schlafkapazität von 2 auf 4 Personen erweitert werden.</p>`
+      },
+      morra: { title: "Casa La Morra", desc: `<p>Casa La Morra ist ein komfortables Ferienhaus mit Blick auf die umliegenden Hügel der Alta Langa. Geeignet für 2 bis 4 Personen.</p><p>Kontaktieren Sie uns unter borgatabellavista@kpnmail.nl für Verfügbarkeit.</p>` },
+      monforte: { title: "Casa Monforte", desc: `<p>Casa Monforte liegt in der Nähe des malerischen Dorfes Murazzano in der Alta Langa, mit Blick auf die typischen Piemonteser Hügel und Weinberge.</p><p>Kontaktieren Sie uns für Details und Verfügbarkeit.</p>` },
+      lodge: { title: "The Lodge", desc: `<p>The Lodge ist die geräumigste Unterkunft der Borgata, ideal für größere Gruppen bis zu 16 Personen.</p><p>Kontaktieren Sie uns für weitere Informationen und Verfügbarkeit.</p>` },
+      monviso: { title: "Casa Monviso", desc: `<p>Casa Monviso ist ein gemütliches Ferienhaus mit Blick auf den Monviso. Kontaktieren Sie uns für weitere Informationen.</p>` },
+      murazzano: { title: "Casa Bellavista Murazzano", desc: `<p>Casa Bellavista Murazzano liegt zentral im Dorf Murazzano mit herrlichem Ausblick. Kontaktieren Sie uns für weitere Informationen.</p>` }
+    }
+  },
+  fr: {
+    nav_home: "Accueil",
+    hero_sub: "Un petit complexe de vacances avec 5 maisons de vacances dans l'Alta Langa, Piémont du Sud.",
+    about_heading: "À propos de nous",
+    about_text: `<p>Bienvenue à notre Borgata Bellavista. Un petit complexe de vacances avec 5 maisons de vacances dans l'Alta Langa, dans le Piémont du Sud.</p>
+<p>Erick et moi aimons l'Italie depuis que nous nous connaissons. Notre premier voyage ensemble, en 2001, était un mariage à Padoue. Nous avons ensuite eu 3 enfants et avons visité toute l'Italie, des Pouilles à la Sicile, la Toscane et enfin le Piémont en 2019. Nous en sommes immédiatement tombés amoureux.</p>
+<p>Après près de 19 ans à Oegstgeest, aux Pays-Bas, nos enfants ont tous quitté la maison et nous avons décidé de commencer cette nouvelle phase de notre vie dans l'Alta Langa.</p>
+<p>Avec l'expérience d'Erick dans l'hôtellerie (RAI Amsterdam) et la vaste expérience culinaire et traiteur de Renée (depuis 1978), nous cherchions un bel endroit pour accueillir des hôtes. Et nous l'avons trouvé!</p>
+<p>Le calme, l'espace et surtout la magnifique vue nous émerveillent encore chaque jour.</p>
+<p class="about-sign">Chaleureuses salutations,<br>Erick et Renée van Koppen</p>`,
+    houses_heading: "Les Maisons",
+    houses_intro: "Bienvenue à notre Borgata Bellavista près du pittoresque village de Murazzano, Alta Langa, Piémont. Nous proposons différents appartements, parfaits pour les petits groupes comme pour les grands groupes jusqu'à 16 personnes. Réservable toute l'année.",
+    card_belvedere_desc: "Maison de vacances indépendante sur 2 niveaux avec balcon panoramique et 2 terrasses privées.",
+    card_morra_desc: "Appartement confortable avec vue sur les collines de l'Alta Langa.",
+    card_monforte_desc: "Situé près du pittoresque Murazzano, avec vue sur l'Alta Langa.",
+    card_lodge_desc: "Grande maison, idéale pour les groupes jusqu'à 16 personnes.",
+    card_monviso_desc: "Charmante maison de vacances avec vue sur le Monviso.",
+    card_murazzano_desc: "Situé au cœur de Murazzano, avec une magnifique vue.",
+    tag_2p: "2 personnes", tag_bathroom: "salle de bain privée", tag_balcony: "balcon",
+    tag_2_4p: "2–4 personnes", tag_view: "vue", tag_multiple: "plusieurs personnes",
+    tag_terrace: "terrasse", tag_group: "grand groupe", tag_spacious: "spacieux",
+    tag_village: "village",
+    contact_label: "Contact", location_label: "Emplacement",
+    back_home: "Retour à l'accueil", desc_heading: "Description", book_label: "Réserver ou s'informer",
+    cal_heading: "Disponibilité", cal_free: "Disponible", cal_booked: "Réservé",
+    cal_months: ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
+    cal_days: ["Lu","Ma","Me","Je","Ve","Sa","Di"],
+    casas: {
+      belvedere: {
+        title: "Casa Belvedere",
+        desc: `<p>Casa Belvedere: 1 chambre double avec salle de bain privée; cuisine-séjour avec balcon panoramique et salle de bain supplémentaire; 2 terrasses privées, une avec soleil du matin et une avec soleil du soir.</p>
+<p>Cette maison de vacances indépendante comprend 2 niveaux. Au niveau inférieur se trouve une spacieuse chambre double avec salle de bain attenante (lit 180x210cm, grande armoire, bureau). La salle de bain dispose d'une douche à l'italienne, d'un lavabo et de toilettes.</p>
+<p>Devant la chambre se trouve une grande terrasse avec soleil d'après-midi et du soir pour 6 personnes, avec vue sur les collines de l'Alta Langa.</p>
+<p>Sur demande, il est possible d'étendre la capacité de 2 à 4 personnes.</p>`
+      },
+      morra: { title: "Casa La Morra", desc: `<p>Casa La Morra est une maison de vacances confortable avec vue sur les collines environnantes de l'Alta Langa. Convient à 2 à 4 personnes.</p><p>Contactez-nous à borgatabellavista@kpnmail.nl pour la disponibilité.</p>` },
+      monforte: { title: "Casa Monforte", desc: `<p>Casa Monforte est situé près du pittoresque village de Murazzano dans l'Alta Langa, avec vue sur les collines piémontaises typiques et les vignobles.</p><p>Contactez-nous pour les détails et la disponibilité.</p>` },
+      lodge: { title: "The Lodge", desc: `<p>The Lodge est le logement le plus spacieux de la Borgata, idéal pour les grands groupes jusqu'à 16 personnes.</p><p>Contactez-nous pour plus d'informations et de disponibilité.</p>` },
+      monviso: { title: "Casa Monviso", desc: `<p>Casa Monviso est une charmante maison de vacances avec vue sur le Monviso. Contactez-nous pour plus d'informations.</p>` },
+      murazzano: { title: "Casa Bellavista Murazzano", desc: `<p>Casa Bellavista Murazzano est situé au centre du village de Murazzano avec une magnifique vue. Contactez-nous pour plus d'informations.</p>` }
+    }
+  },
+  it: {
+    nav_home: "Home",
+    hero_sub: "Un piccolo complesso vacanze con 5 case vacanza nell'Alta Langa, Piemonte del Sud.",
+    about_heading: "Chi siamo",
+    about_text: `<p>Benvenuti alla nostra Borgata Bellavista. Un piccolo complesso vacanze con 5 case vacanza nell'Alta Langa, nel Piemonte del Sud.</p>
+<p>Da quando ci conosciamo, Erick e io amiamo l'Italia. La nostra prima vacanza insieme, nel 2001, era un matrimonio a Padova. Poi abbiamo avuto 3 figli e abbiamo visitato tutta l'Italia, dalla Puglia alla Sicilia, la Toscana e infine il Piemonte nel 2019. Ce ne siamo innamorati immediatamente.</p>
+<p>Dopo quasi 19 anni a Oegstgeest, nei Paesi Bassi, i nostri figli hanno lasciato la casa e abbiamo deciso di iniziare questa nuova fase della nostra vita nell'Alta Langa.</p>
+<p>Con l'esperienza di Erick nell'ospitalità (RAI Amsterdam) e la vasta esperienza culinaria e di catering di Renée (dal 1978), cercavamo un bel posto per accogliere gli ospiti. E lo abbiamo trovato!</p>
+<p>La tranquillità, lo spazio e soprattutto la magnifica vista ci meravigliano ancora ogni giorno.</p>
+<p class="about-sign">Cordiali saluti,<br>Erick e Renée van Koppen</p>`,
+    houses_heading: "Le Case",
+    houses_intro: "Benvenuti alla nostra Borgata Bellavista vicino al pittoresco paese di Murazzano, Alta Langa, Piemonte. Offriamo vari appartamenti, perfetti per piccoli gruppi e per gruppi più grandi fino a 16 persone. Prenotabile tutto l'anno.",
+    card_belvedere_desc: "Casa vacanze indipendente su 2 piani con balcone panoramico e 2 terrazze private.",
+    card_morra_desc: "Appartamento confortevole con vista sulle colline dell'Alta Langa.",
+    card_monforte_desc: "Situato vicino al pittoresco Murazzano, con vista sull'Alta Langa.",
+    card_lodge_desc: "Casa spaziosa, ideale per gruppi più grandi fino a 16 persone.",
+    card_monviso_desc: "Accogliente casa vacanze con vista sul Monviso.",
+    card_murazzano_desc: "Situato nel cuore di Murazzano, con splendida vista.",
+    tag_2p: "2 persone", tag_bathroom: "bagno privato", tag_balcony: "balcone",
+    tag_2_4p: "2–4 persone", tag_view: "vista", tag_multiple: "più persone",
+    tag_terrace: "terrazza", tag_group: "gruppo numeroso", tag_spacious: "spazioso",
+    tag_village: "paese",
+    contact_label: "Contatto", location_label: "Posizione",
+    back_home: "Torna alla home", desc_heading: "Descrizione", book_label: "Prenota o informati",
+    cal_heading: "Disponibilità", cal_free: "Libero", cal_booked: "Occupato",
+    cal_months: ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"],
+    cal_days: ["Lu","Ma","Me","Gi","Ve","Sa","Do"],
+    casas: {
+      belvedere: {
+        title: "Casa Belvedere",
+        desc: `<p>Casa Belvedere: 1 camera doppia con bagno privato; soggiorno-cucina con balcone panoramico e bagno supplementare; 2 terrazze private, una con sole mattutino e una con sole serale.</p>
+<p>Questa casa vacanze indipendente si sviluppa su 2 piani. Al piano inferiore si trova una spaziosa camera doppia con bagno adiacente (letto 180x210cm, grande armadio, scrivania). Il bagno ha una doccia a pavimento, lavabo e wc.</p>
+<p>Davanti alla camera si trova una grande terrazza con sole pomeridiano e serale con tavolo per 6 persone, con vista sulle colline dell'Alta Langa e, nelle giornate limpide, sulle Alpi italo-francesi.</p>
+<p>Su richiesta è possibile estendere la capacità da 2 a 4 posti letto.</p>`
+      },
+      morra: { title: "Casa La Morra", desc: `<p>Casa La Morra è una confortevole casa vacanze con vista sulle colline circostanti dell'Alta Langa. Adatta a 2-4 persone.</p><p>Contattateci a borgatabellavista@kpnmail.nl per disponibilità.</p>` },
+      monforte: { title: "Casa Monforte", desc: `<p>Casa Monforte si trova vicino al pittoresco paese di Murazzano nell'Alta Langa, con vista sulle tipiche colline piemontesi e i vigneti.</p><p>Contattateci per dettagli e disponibilità.</p>` },
+      lodge: { title: "The Lodge", desc: `<p>The Lodge è la sistemazione più spaziosa della Borgata, ideale per gruppi più grandi fino a 16 persone.</p><p>Contattateci per maggiori informazioni e disponibilità.</p>` },
+      monviso: { title: "Casa Monviso", desc: `<p>Casa Monviso è una accogliente casa vacanze con vista sul Monviso. Contattateci per maggiori informazioni.</p>` },
+      murazzano: { title: "Casa Bellavista Murazzano", desc: `<p>Casa Bellavista Murazzano si trova nel centro del paese di Murazzano con splendida vista. Contattateci per maggiori informazioni.</p>` }
+    }
+  }
+};
+
+let currentLang = 'nl';
+let currentCasa = null;
+
+// ============================================================
+// BEZETTE DATUMS - pas deze lijst aan om beschikbaarheid bij te houden
+// Formaat: "YYYY-MM-DD" per woning
+// ============================================================
+const bookedDates = {
+  belvedere: [
+    "2026-07-01","2026-07-02","2026-07-03","2026-07-04","2026-07-05","2026-07-06","2026-07-07",
+    "2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-15","2026-08-16","2026-08-17",
+  ],
+  morra: [
+    "2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-18","2026-07-19","2026-07-20","2026-07-21",
+  ],
+  monforte: [],
+  lodge: [
+    "2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-05","2026-09-06","2026-09-07",
+  ],
+  monviso: [],
+  murazzano: []
+};
+
+let calYear, calMonth;
+
+function calInit() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCal();
+}
+
+function calPrev() {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCal();
+}
+
+function calNext() {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCal();
+}
+
+function renderCal() {
+  const t = translations[currentLang];
+  const booked = new Set(bookedDates[currentCasa] || []);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  document.getElementById('cal-month-label').textContent =
+    t.cal_months[calMonth] + ' ' + calYear;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  t.cal_days.forEach(d => {
+    const h = document.createElement('div');
+    h.className = 'cal-day-header';
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+
+  // eerste dag van de maand (0=zo, 1=ma ... omzetten naar ma=0)
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const offset = (firstDay === 0) ? 6 : firstDay - 1;
+  for (let i = 0; i < offset; i++) {
+    const blank = document.createElement('div');
+    blank.className = 'cal-day empty';
+    grid.appendChild(blank);
+  }
+
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const cell = document.createElement('div');
+    const dateStr = calYear + '-' + String(calMonth+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const dateObj = new Date(calYear, calMonth, d);
+    if (dateObj < today) {
+      cell.className = 'cal-day past';
+    } else if (booked.has(dateStr)) {
+      cell.className = 'cal-day booked';
+    } else {
+      cell.className = 'cal-day free';
+    }
+    cell.textContent = d;
+    grid.appendChild(cell);
+  }
+}
+
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+  applyTranslations();
+  if (currentCasa) {
+    const t = translations[lang];
+    document.getElementById('casa-detail-title').textContent = t.casas[currentCasa].title;
+    document.getElementById('casa-detail-desc').innerHTML = t.casas[currentCasa].desc;
+    renderCal();
+  }
+}
+
+function applyTranslations() {
+  const t = translations[currentLang];
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (key === 'about_text') return;
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+  document.getElementById('about-text-block').innerHTML = t.about_text;
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-center a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  currentCasa = null;
+  window.scrollTo(0, 0);
+}
+
+function showCasa(id) {
+  currentCasa = id;
+  const t = translations[currentLang];
+  const c = t.casas[id];
+  if (!c) return;
+  document.getElementById('casa-detail-title').textContent = c.title;
+  document.getElementById('casa-detail-desc').innerHTML = c.desc;
+
+  const img1 = document.getElementById('casa-img-1');
+  const img2 = document.getElementById('casa-img-2');
+  const ph1 = document.getElementById('casa-img-1-ph');
+  const ph2 = document.getElementById('casa-img-2-ph');
+  img1.src = 'fotos/' + id + '-1.jpg';
+  img2.src = 'fotos/' + id + '-2.jpg';
+  img1.style.display = '';
+  img2.style.display = '';
+  ph1.textContent = 'fotos/' + id + '-1.jpg';
+  ph2.textContent = 'fotos/' + id + '-2.jpg';
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-casa').classList.add('active');
+  document.querySelectorAll('.nav-center a').forEach(a => a.classList.remove('active'));
+  window.scrollTo(0, 0);
+  calInit();
+}
+
+applyTranslations();
+</script>
+</body>
+</html>
